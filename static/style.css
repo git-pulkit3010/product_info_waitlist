@@ -2,7 +2,11 @@
   :root {
     --ivory:        #FDFBF7;
     --cream:        #F5F0E6;
+    --cream-card:   #F8F4EC;
     --cream-deep:   #ECE5D6;
+    --stone:        #EAE4D8;
+    --shadow-card:  0 12px 32px -14px rgba(28,25,23,0.09);
+    --shadow-card-hover: 0 22px 46px -18px rgba(28,25,23,0.16);
     --espresso:     #1C1917;
     --espresso-75:  rgba(28,25,23,0.78);
     --espresso-65:  rgba(28,25,23,0.68);
@@ -358,19 +362,21 @@
     opacity: 0; transform: translateY(16px);
   }
   .btn {
-    display: inline-flex; align-items: center; gap: 0.75rem;
-    padding: 1rem 1.75rem;
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem;
+    padding: 0.95rem 1.85rem;
+    border-radius: 999px;
     font-family: var(--font-mono);
     font-size: 11px;
     text-transform: uppercase;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.18em;
     border: 1px solid var(--espresso);
     background: var(--espresso);
     color: var(--ivory);
-    transition: background 0.4s var(--ease-quiet), color 0.4s var(--ease-quiet), border-color 0.4s var(--ease-quiet);
+    transition: background 0.35s var(--ease-quiet), color 0.35s var(--ease-quiet), border-color 0.35s var(--ease-quiet), transform 0.35s var(--ease-quiet);
     position: relative;
     overflow: hidden;
   }
+  .btn:hover, .btn:focus-visible { transform: translateY(-1px); }
   .btn:hover, .btn:focus-visible { background: var(--gold); color: var(--espresso); border-color: var(--gold); }
   .btn .arrow {
     display: inline-block;
@@ -590,13 +596,14 @@
     opacity: 0;
   }
   .manifesto-sig .sig-line {
-    flex: 0 0 60px; height: 1px; background: var(--espresso);
+    flex: 0 0 72px; height: 2px; background: var(--gold-text);
   }
   .manifesto-sig .sig-text {
     font-family: var(--font-serif);
     font-style: italic;
-    font-size: 1.05rem;
-    color: var(--espresso-75);
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    line-height: 1.3;
+    color: var(--espresso);
   }
   .manifesto-sig .sig-name {
     font-family: var(--font-mono);
@@ -701,17 +708,16 @@
     .feature-col:last-child { border-bottom: none; }
   }
 
-  /* ============ FORMULA — HORIZONTAL PIN ============ */
+  /* ============ FORMULA — DOC 2 WARM STONE GRID ============ */
   .formula {
-    background: var(--cream);
-    padding: 8rem 0 0;
+    background: var(--stone);
+    padding: 8.5rem 0;
     position: relative;
   }
   .formula-head {
-    max-width: 1600px;
-    margin: 0 auto 5rem;
-    padding: 0 2rem;
-    display: grid; grid-template-columns: 1fr 1fr;
+    margin: 0 auto 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 4rem;
     align-items: end;
   }
@@ -735,7 +741,7 @@
     font-size: 1rem;
     line-height: 1.7;
     color: var(--espresso-75);
-    max-width: 460px;
+    max-width: 480px;
   }
   .formula-head .right .meta {
     margin-top: 1.5rem;
@@ -746,171 +752,129 @@
     text-transform: uppercase;
   }
 
-  .pin-viewport {
-    position: relative;
-    width: 100%;
-  }
-  .pin-stage {
-    position: relative;
-    top: 0;
-    height: 100vh;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-  }
-  .pin-stage.is-scrollable {
-    height: auto;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding: 1.5rem 0 2.5rem;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: thin;
-    scrollbar-color: var(--gold-text) var(--cream-deep);
-  }
-  .pin-stage.is-scrollable .formula-card {
-    scroll-snap-align: start;
-  }
-  .pin-track {
-    display: flex;
-    gap: 2rem;
-    padding: 0 8rem 0 4rem;
-    will-change: transform;
+  .formula-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
   }
   .formula-card {
-    flex: 0 0 360px;
-    background: var(--ivory);
-    border: 1px solid var(--line);
-    padding: 1.25rem;
-    display: flex; flex-direction: column;
-    transition: border-color 0.5s var(--ease-quiet), transform 0.5s var(--ease-quiet);
+    background: var(--cream-card);
+    border: none;
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.45s var(--ease-quiet), box-shadow 0.45s var(--ease-quiet);
     position: relative;
   }
-  .formula-card:hover { border-color: var(--gold-text); }
+  .formula-card[hidden] {
+    display: none;
+  }
+  .formula-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+  }
+  .formula-card.is-revealed {
+    animation: formulaCardReveal 0.45s var(--ease-quiet) both;
+  }
+  @keyframes formulaCardReveal {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
   .formula-card .card-img {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 16 / 10;
+    border-radius: 11px;
     overflow: hidden;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.4rem;
     background: var(--cream-deep);
   }
   .formula-card .card-img img {
-    width: 100%; height: 100%;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-    filter: contrast(1.02) saturate(0.92);
+    filter: contrast(1.02) saturate(0.95);
     transition: transform 0.8s var(--ease-quiet);
   }
   .formula-card:hover .card-img img { transform: scale(1.04); }
-  .formula-card .card-num {
-    position: absolute;
-    top: 1.25rem; right: 1.25rem;
-    background: var(--ivory);
-    padding: 0.4rem 0.6rem;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    color: var(--gold-text);
-    border: 1px solid var(--line);
-    z-index: 2;
+  .formula-card .card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 0 0.25rem;
   }
   .formula-card .card-label {
     font-family: var(--font-mono);
     font-size: 10px;
     text-transform: uppercase;
-    letter-spacing: 0.22em;
-    color: var(--espresso-60);
-    margin-bottom: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--gold-text);
+    margin-bottom: 0.55rem;
   }
   .formula-card .card-title {
     font-family: var(--font-serif);
-    font-size: 1.5rem;
-    font-weight: 300;
-    line-height: 1.15;
-    margin-bottom: 0.5rem;
+    font-size: 1.55rem;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 0.65rem;
     letter-spacing: -0.01em;
+    color: var(--espresso);
   }
-  .formula-card .card-latin {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 0.85rem;
+  .formula-card .card-index {
     color: var(--espresso-60);
-    margin-bottom: 1.25rem;
+    font-weight: 300;
+    margin-right: 0.15rem;
   }
   .formula-card .card-body {
-    font-size: 0.88rem;
+    font-size: 0.94rem;
     line-height: 1.65;
     color: var(--espresso-75);
     margin-bottom: 1.5rem;
     flex: 1;
   }
   .formula-card .card-foot {
-    padding-top: 1rem;
-    border-top: 1px solid var(--line-soft);
-    display: flex; justify-content: space-between; align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 0.25rem;
+  }
+  .formula-card .dose-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.42rem 0.95rem;
+    border-radius: 999px;
+    background: var(--espresso);
+    color: var(--ivory);
     font-family: var(--font-mono);
     font-size: 11px;
-    letter-spacing: 0.1em;
+    font-weight: 500;
+    letter-spacing: 0.08em;
   }
-  .formula-card .card-foot .origin { color: var(--espresso-75); }
-  .formula-card .card-foot .dose   { color: var(--gold-text); }
-
-  .pin-progress-wrap {
-    max-width: 1600px;
-    margin: 0 auto;
-    padding: 2rem 2rem 4rem;
-    display: flex; justify-content: space-between; align-items: center;
-  }
-  .pin-progress {
-    width: 12rem; height: 1px;
-    background: var(--line);
-    position: relative;
-  }
-  .pin-progress .bar {
-    position: absolute; top: 0; left: 0;
-    height: 100%;
-    background: var(--espresso);
-    width: 0%;
-    transition: width 0.1s linear;
-  }
-  .pin-progress-label {
+  .formula-card .origin {
     font-family: var(--font-mono);
     font-size: 10px;
-    letter-spacing: 0.2em;
-    color: var(--espresso-60);
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-  }
-  .pin-instructions {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.2em;
     color: var(--espresso-60);
-    text-transform: uppercase;
-    display: flex; align-items: center; gap: 0.75rem;
-  }
-  .pin-instructions .arrow-h { display: inline-block; animation: arrowSlide 2s var(--ease-quiet) infinite; }
-  @keyframes arrowSlide {
-    0%, 100% { transform: translateX(0); opacity: 0.4; }
-    50%      { transform: translateX(6px); opacity: 1; }
   }
 
-  @media (max-width: 1024px) {
-    .pin-viewport { height: auto !important; }
-    .pin-stage {
-      position: relative; height: auto;
-      overflow-x: auto; overflow-y: hidden;
-      padding: 1rem 0 2rem;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-      scroll-behavior: smooth;
-    }
-    .pin-track { transform: none !important; padding: 0 1.5rem; gap: 1.25rem; }
-    .formula-card {
-      flex: 0 0 clamp(270px, 82vw, 340px);
-      scroll-snap-align: center;
-      scroll-snap-stop: always;
-    }
-    .pin-progress-wrap { display: none; }
+  .formula-actions {
+    margin-top: 3rem;
+    display: flex;
+    justify-content: center;
   }
-  @media (max-width: 768px) {
-    .formula-head { grid-template-columns: 1fr; gap: 2rem; }
+  .btn-formula-toggle {
+    min-width: 280px;
+    padding: 1.05rem 2.2rem;
+  }
+
+  @media (max-width: 860px) {
+    .formula { padding: 6rem 0; }
+    .formula-head { grid-template-columns: 1fr; gap: 1.75rem; margin-bottom: 3rem; }
+    .formula-grid { grid-template-columns: 1fr; gap: 1.35rem; }
+    .formula-card { padding: 1.25rem; }
   }
 
   /* ============ RITUAL ============ */
@@ -1003,9 +967,9 @@
 
   /* ============ PRODUCTS ============ */
   .products {
-    padding: 8rem 0;
-    background: var(--cream);
-    border-top: 1px solid var(--line-soft);
+    padding: 8.5rem 0;
+    background: var(--stone);
+    border-top: none;
   }
   .products-head {
     display: grid; grid-template-columns: 1fr 1fr;
@@ -1045,17 +1009,20 @@
     gap: 2rem;
   }
   .product-card {
-    background: var(--ivory);
-    padding: 1.25rem;
-    border: 1px solid var(--line);
+    background: var(--cream-card);
+    padding: 1.4rem;
+    border: none;
+    border-radius: 16px;
+    box-shadow: var(--shadow-card);
     display: flex; flex-direction: column;
     opacity: 0; transform: translateY(40px);
-    transition: opacity 1s var(--ease-quiet), transform 1s var(--ease-quiet), border-color 0.5s var(--ease-quiet);
+    transition: opacity 1s var(--ease-quiet), transform 0.5s var(--ease-quiet), box-shadow 0.45s var(--ease-quiet);
   }
   .product-card.is-in { opacity: 1; transform: none; }
-  .product-card:hover { border-color: var(--gold-text); }
+  .product-card.is-in:hover { transform: translateY(-4px); box-shadow: var(--shadow-card-hover); }
   .product-img {
     aspect-ratio: 4 / 5;
+    border-radius: 11px;
     overflow: hidden;
     background: var(--cream-deep);
     margin-bottom: 1.5rem;
@@ -1069,15 +1036,17 @@
   .product-card:hover .product-img img { transform: scale(1.04); }
   .product-tag {
     position: absolute;
-    top: 1rem; left: 1rem;
-    background: var(--ivory);
-    padding: 0.4rem 0.7rem;
+    top: 0.9rem; left: 0.9rem;
+    background: rgba(248,244,236,0.92);
+    backdrop-filter: blur(6px);
+    padding: 0.38rem 0.85rem;
+    border-radius: 999px;
     font-family: var(--font-mono);
     font-size: 10px;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--gold-text);
-    border: 1px solid var(--line);
+    color: var(--espresso);
+    border: none;
     z-index: 2;
   }
   .product-meta {
@@ -1122,30 +1091,31 @@
 
   /* ============ PRE-LAUNCH STATUS NOTE ============ */
   .testimonial {
-    padding: 12rem 0;
+    padding: 7rem 0;
     background: var(--ivory);
     text-align: center;
     border-top: 1px solid var(--line-soft);
   }
   .testimonial .status-note {
-    max-width: 900px;
+    max-width: 720px;
     margin: 0 auto;
     padding: 0 2rem;
   }
   .testimonial .mark {
     font-family: var(--font-serif);
-    font-size: 2.5rem;
+    font-size: 1.5rem;
     color: var(--gold-text);
     line-height: 1;
-    margin-bottom: 2rem;
+    margin-bottom: 1.25rem;
   }
   .testimonial .status-note p {
     font-family: var(--font-serif);
-    font-size: clamp(1.5rem, 3vw, 2.3rem);
+    font-size: clamp(1.15rem, 1.9vw, 1.45rem);
     font-weight: 300;
-    line-height: 1.4;
-    letter-spacing: -0.015em;
-    margin-bottom: 3rem;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    color: var(--espresso-75);
+    margin-bottom: 1.75rem;
   }
   .testimonial .status-note p em { font-style: italic; color: var(--gold-text); }
   .testimonial figcaption {
@@ -1209,7 +1179,8 @@
     display: flex; flex-direction: column; gap: 1.25rem;
   }
   .newsletter-form .input-row {
-    display: flex; gap: 0;
+    display: flex; gap: 0.75rem; align-items: center;
+    padding-bottom: 0.5rem;
     border-bottom: 1px solid rgba(253,251,247,0.35);
     transition: border-color 0.4s var(--ease-quiet);
   }
@@ -1221,21 +1192,30 @@
     color: var(--ivory);
     font-family: var(--font-sans);
     font-size: 1rem;
-    padding: 1rem 0;
+    padding: 0.9rem 0;
   }
   .newsletter-form input[type="email"]::placeholder { color: rgba(253,251,247,0.55); }
   .newsletter-form button {
-    padding: 1rem 1.5rem;
+    padding: 0.9rem 1.65rem;
+    border-radius: 999px;
     font-family: var(--font-mono);
     font-size: 11px;
-    letter-spacing: 0.2em;
+    font-weight: 500;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--ivory);
-    background: none;
-    transition: color 0.4s var(--ease-quiet);
-    display: flex; align-items: center; gap: 0.75rem;
+    color: var(--espresso);
+    background: var(--gold);
+    border: 1px solid var(--gold);
+    transition: background 0.35s var(--ease-quiet), border-color 0.35s var(--ease-quiet), transform 0.35s var(--ease-quiet);
+    display: inline-flex; align-items: center; gap: 0.65rem;
+    white-space: nowrap;
   }
-  .newsletter-form button:hover, .newsletter-form button:focus-visible { color: var(--gold); }
+  .newsletter-form button:hover, .newsletter-form button:focus-visible {
+    background: var(--ivory);
+    border-color: var(--ivory);
+    color: var(--espresso);
+    transform: translateY(-1px);
+  }
   .newsletter-form button:disabled { opacity: 0.6; cursor: wait; }
   .newsletter-form .form-note {
     font-family: var(--font-mono);
@@ -1369,6 +1349,17 @@
     transition: color 0.3s var(--ease-quiet);
   }
   .footer-col a:hover, .footer-col a:focus-visible { color: var(--gold); }
+  .footer-disclaimer-wrap {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem 0;
+  }
+  .footer-disclaimer {
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: rgba(253,251,247,0.58);
+    max-width: 900px;
+  }
   .footer-bottom {
     max-width: 1400px;
     margin: 0 auto;

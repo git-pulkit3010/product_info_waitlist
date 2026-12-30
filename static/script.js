@@ -222,14 +222,16 @@
     );
   }
 
+  let formulaCopy = null;
+
   function populateFormula(formula) {
     if (!formula) return;
+    formulaCopy = formula;
     setText('#formula-section-num', formula.sectionNum);
     setFormattedMarkup('#formula-title', formula.title);
     setText('#formula-description', formula.description);
     setText('#formula-meta', formula.meta);
-    setText('#pin-progress-label', formula.progressLabel);
-    setText('#pin-instructions', formula.instructions);
+    setText('#formula-toggle-label', formula.expandLabel || 'View full formula details');
   }
 
   function populateIngredients(ingredients) {
@@ -237,21 +239,62 @@
     setHtml(
       '[data-list="ingredients"]',
       ingredients
-        .map(
-          (ingredient, index) =>
-            `<article class="formula-card" data-hover>` +
-            `<span class="card-num">${String(index + 1).padStart(2, '0')}</span>` +
+        .map((ingredient, index) => {
+          const isExtra = index >= 4;
+          const num = String(index + 1).padStart(2, '0');
+          return (
+            `<article class="formula-card${isExtra ? ' is-extra' : ''}"${isExtra ? ' hidden' : ''} data-hover>` +
             `<div class="card-img"><img src="${escapeHtml(ingredient.imageUrl)}" alt="${escapeHtml(ingredient.imageAlt)}" loading="lazy" decoding="async"></div>` +
-            `<span class="card-label">— ${escapeHtml(ingredient.cosmeticBenefit)}</span>` +
-            `<h3 class="card-title">${escapeHtml(ingredient.name)}</h3>` +
-            `<p class="card-latin">${escapeHtml(ingredient.botanicalName)}</p>` +
+            `<div class="card-content">` +
+            `<span class="card-label">${escapeHtml(ingredient.cosmeticBenefit)}</span>` +
+            `<h3 class="card-title"><span class="card-index">${num} /</span> ${escapeHtml(ingredient.name)}</h3>` +
             `<p class="card-body">${escapeHtml(ingredient.description)}</p>` +
-            `<div class="card-foot"><span class="origin">${escapeHtml(ingredient.origin)} ↗</span><span class="dose">${escapeHtml(ingredient.dose)}</span></div>` +
+            `<div class="card-foot">` +
+            `<span class="dose-chip">${escapeHtml(ingredient.dose)}</span>` +
+            `<span class="origin">${escapeHtml(ingredient.origin)}</span>` +
+            `</div>` +
+            `</div>` +
             `</article>`
-        )
+          );
+        })
         .join('')
     );
     document.querySelectorAll('[data-list="ingredients"] img').forEach(bindImageFallback);
+
+    const toggleBtn = document.getElementById('formula-toggle-btn');
+    const toggleLabel = document.getElementById('formula-toggle-label');
+    const actionsWrap = document.getElementById('formula-actions');
+    const extraCards = document.querySelectorAll('.formula-card.is-extra');
+
+    if (actionsWrap && extraCards.length === 0) {
+      actionsWrap.hidden = true;
+    } else if (toggleBtn && !toggleBtn.dataset.bound) {
+      toggleBtn.dataset.bound = 'true';
+      toggleBtn.addEventListener('click', () => {
+        const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+        const nextExpanded = !expanded;
+        toggleBtn.setAttribute('aria-expanded', String(nextExpanded));
+        toggleBtn.classList.toggle('is-expanded', nextExpanded);
+        document.querySelectorAll('.formula-card.is-extra').forEach((card) => {
+          card.hidden = !nextExpanded;
+          if (nextExpanded) {
+            card.classList.add('is-revealed');
+          }
+        });
+        if (toggleLabel) {
+          toggleLabel.textContent = nextExpanded
+            ? (formulaCopy && formulaCopy.collapseLabel) || 'Show core four highlights'
+            : (formulaCopy && formulaCopy.expandLabel) || 'View full formula details';
+        }
+        const arrow = toggleBtn.querySelector('.arrow');
+        if (arrow) {
+          arrow.textContent = nextExpanded ? '↑' : '→';
+        }
+        if (window.ScrollTrigger) {
+          window.ScrollTrigger.refresh();
+        }
+      });
+    }
   }
 
   function populateRitual(ritualMeta, ritual) {
@@ -329,6 +372,7 @@
     setHtml('#footer-explore-links', footer.explore.map((link) => `<li>${createLink(link)}</li>`).join(''));
     setHtml('#footer-studio-links', footer.studio.map((link) => `<li>${createLink(link)}</li>`).join(''));
     setHtml('#footer-connect-links', footer.connect.map((link) => `<li>${createLink(link)}</li>`).join(''));
+    setText('#footer-disclaimer', footer.disclaimer || '');
     setText('#footer-copyright', footer.copyright);
     setText('#footer-credit', footer.credit);
   }
@@ -684,70 +728,23 @@
   }
 
   function initializeHorizontalFormula(prefersReducedMotion) {
-    const pinViewport = document.getElementById('pin-viewport');
-    const pinStage = document.getElementById('pin-stage');
-    const pinTrack = document.getElementById('pin-track');
-    const pinBar = document.getElementById('pin-bar');
-    if (!pinViewport || !pinStage || !pinTrack || !pinBar) return;
+    const cards = document.querySelectorAll('.formula-card:not([hidden])');
+    if (!cards.length) return;
+    if (prefersReducedMotion || !window.gsap || !window.ScrollTrigger) return;
 
-    function getScrollDistance() {
-      return Math.max(0, pinTrack.scrollWidth - pinStage.clientWidth);
-    }
-
-    if (prefersReducedMotion) {
-      pinStage.classList.add('is-scrollable');
-      pinBar.style.width = '100%';
-      return;
-    }
-
-    const mm = window.gsap.matchMedia();
-    mm.add('(min-width: 1025px)', () => {
-      const tween = window.gsap.to(pinTrack, {
-        x: () => -getScrollDistance(),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: pinViewport,
-          start: 'top top',
-          end: () => `+=${getScrollDistance()}`,
-          scrub: 0.7,
-          pin: pinStage,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            pinBar.style.width = `${Math.round(self.progress * 100)}%`;
-          },
-        },
-      });
-
-      window.gsap.from('.formula-card', {
-        opacity: 0,
-        y: 40,
-        duration: 0.8,
-        stagger: 0.08,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: '.formula',
-          start: 'top 65%',
-          once: true,
-        },
-      });
-
-      window.ScrollTrigger.refresh();
-      return () => {
-        tween.scrollTrigger.kill();
-        tween.kill();
-        window.gsap.set(pinTrack, { clearProps: 'transform' });
-        pinBar.style.width = '0%';
-      };
+    window.gsap.from(cards, {
+      opacity: 0,
+      y: 28,
+      duration: 0.75,
+      stagger: 0.09,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity',
+      scrollTrigger: {
+        trigger: '.formula-grid',
+        start: 'top 78%',
+        once: true,
+      },
     });
-
-    mm.add('(max-width: 1024px)', () => {
-      window.gsap.set(pinTrack, { clearProps: 'transform' });
-      pinBar.style.width = '0%';
-      return () => window.gsap.set(pinTrack, { clearProps: 'transform' });
-    });
-
-    window.addEventListener('load', () => window.ScrollTrigger.refresh(), { once: true });
   }
 
   function extractErrorMessage(data, fallback) {

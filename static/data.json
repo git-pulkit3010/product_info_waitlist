@@ -5,14 +5,29 @@
     "mark": "JG",
     "waitlistLabel": "Join the Waitlist",
     "nav": [
-      { "label": "Formula", "href": "#formula" },
-      { "label": "Ritual", "href": "#ritual" },
-      { "label": "Story", "href": "#about" },
-      { "label": "Waitlist", "href": "#waitlist" }
+      {
+        "label": "Formula",
+        "href": "#formula"
+      },
+      {
+        "label": "Ritual",
+        "href": "#ritual"
+      },
+      {
+        "label": "Story",
+        "href": "#about"
+      },
+      {
+        "label": "Waitlist",
+        "href": "#waitlist"
+      }
     ]
   },
   "hero": {
-    "eyebrow": ["Pre-launch · Formula No. 001", "Coffee + purposeful nutrition"],
+    "eyebrow": [
+      "Pre-launch · Formula No. 001",
+      "Coffee + purposeful nutrition"
+    ],
     "title": {
       "leading": "Your morning coffee,",
       "emphasis": "reimagined",
@@ -25,14 +40,32 @@
     "frameNote": "↗ 10 g sachet",
     "sideText": "Instant · Plant-based · Made for daily use",
     "ctas": [
-      { "label": "Join the Waitlist", "href": "#waitlist" },
-      { "label": "Discover the Formula", "href": "#formula" }
+      {
+        "label": "Join the Waitlist",
+        "href": "#waitlist"
+      },
+      {
+        "label": "Discover the Formula",
+        "href": "#formula"
+      }
     ],
     "meta": [
-      { "label": "Coffee", "value": "Arabica" },
-      { "label": "Vegan Peptides", "value": "2,800 mg" },
-      { "label": "Glutathione", "value": "500 mg" },
-      { "label": "Format", "value": "10 g sachet" }
+      {
+        "label": "Coffee",
+        "value": "Arabica"
+      },
+      {
+        "label": "Vegan Peptides",
+        "value": "2,800 mg"
+      },
+      {
+        "label": "Glutathione",
+        "value": "500 mg"
+      },
+      {
+        "label": "Format",
+        "value": "10 g sachet"
+      }
     ]
   },
   "marquee": [
@@ -62,10 +95,22 @@
         "title": "Coffee First,<br>Without Compromise.",
         "body": "Freeze-dried Arabica coffee forms the heart of each sachet, supported by a plant-based creamer for a smooth, rounded cup. The goal is a familiar coffee ritual with no unnecessary preparation.",
         "specs": [
-          { "label": "Coffee", "value": "Freeze-dried Arabica" },
-          { "label": "Classic", "value": "5.0 g coffee" },
-          { "label": "Hazelnut", "value": "4.5 g coffee" },
-          { "label": "Serving", "value": "1 sachet" }
+          {
+            "label": "Coffee",
+            "value": "Freeze-dried Arabica"
+          },
+          {
+            "label": "Classic",
+            "value": "5.0 g coffee"
+          },
+          {
+            "label": "Hazelnut",
+            "value": "4.5 g coffee"
+          },
+          {
+            "label": "Serving",
+            "value": "1 sachet"
+          }
         ]
       },
       {
@@ -73,10 +118,22 @@
         "title": "Purposeful Ingredients,<br>Clearly Presented.",
         "body": "The blend combines vegan collagen peptides with glutathione, vitamin C, rice ceramosides, sodium hyaluronate, astaxanthin, vitamin E, zinc, biotin and other carefully selected nutrients. Exact formulation remains subject to final manufacturing and regulatory review.",
         "specs": [
-          { "label": "Vegan Peptides", "value": "2,800 mg" },
-          { "label": "Glutathione", "value": "500 mg" },
-          { "label": "Vitamin C", "value": "65 mg" },
-          { "label": "Zinc", "value": "7 mg" }
+          {
+            "label": "Vegan Peptides",
+            "value": "2,800 mg"
+          },
+          {
+            "label": "Glutathione",
+            "value": "500 mg"
+          },
+          {
+            "label": "Vitamin C",
+            "value": "65 mg"
+          },
+          {
+            "label": "Zinc",
+            "value": "7 mg"
+          }
         ]
       },
       {
@@ -84,10 +141,22 @@
         "title": "Made to Mix,<br>Made to Repeat.",
         "body": "The sachet is being refined for smooth mouthfeel, reliable dispersal in water or milk, and a clean finish. Ingredient forms and flavour balance may be adjusted before launch to improve the drinking experience.",
         "specs": [
-          { "label": "Format", "value": "Instant powder" },
-          { "label": "Sachet", "value": "10 g" },
-          { "label": "Options", "value": "Classic / Hazelnut" },
-          { "label": "Base", "value": "Plant-based" }
+          {
+            "label": "Format",
+            "value": "Instant powder"
+          },
+          {
+            "label": "Sachet",
+            "value": "10 g"
+          },
+          {
+            "label": "Options",
+            "value": "Classic / Hazelnut"
+          },
+          {
+            "label": "Base",
+            "value": "Plant-based"
+          }
         ]
       }
     ]
@@ -95,28 +164,30 @@
   "formula": {
     "sectionNum": "— 03 / Formula",
     "title": "Seven highlights<br>from the <em>formula</em>.",
-    "description": "The full blend contains additional supporting ingredients. These seven highlights have been selected for the website to keep the story clear and the layout focused.",
-    "meta": "→ Seven ingredient highlights · 10 g sachet · Pre-launch formula",
-    "progressLabel": "→ Formula Progress",
-    "instructions": "Scroll to explore the blend"
+    "description": "Every sachet pairs specialty freeze-dried Arabica with plant-derived actives chosen for daily skin and antioxidant support — clearly dosed and built to taste like real coffee.",
+    "meta": "→ 7 core highlights · 10 g sachet · Hot or iced",
+    "expandLabel": "View full formula details",
+    "collapseLabel": "Show core four highlights",
+    "progressLabel": "→ Formula Overview",
+    "instructions": "Explore the full seven-ingredient stack"
   },
   "ingredients": [
     {
       "name": "Freeze-Dried Arabica Coffee",
       "cosmeticBenefit": "Coffee Base",
-      "description": "The familiar foundation of the ritual, selected in an instant format for convenience and a full coffee character. The classic sachet contains 5.0 g; the hazelnut version contains 4.5 g.",
+      "description": "Full-bodied instant Arabica foundation crafted for clean aroma, smooth crema, and everyday drinkability — 5.0 g in Classic, 4.5 g in Hazelnut.",
       "botanicalName": "Coffea arabica",
-      "origin": "Source to be confirmed",
+      "origin": "100% Arabica base",
       "dose": "5.0 g / 4.5 g",
       "imageUrl": "images/ingredient-arabica.webp",
       "imageAlt": "Freeze-dried Arabica coffee granules beside roasted coffee beans"
     },
     {
       "name": "Vegan Collagen Peptides",
-      "cosmeticBenefit": "Beauty Nutrition",
-      "description": "A plant-based, microencapsulated or hydrolysed collagen analogue included as one of the formula's central beauty-focused ingredients.",
+      "cosmeticBenefit": "Plant Peptide Matrix",
+      "description": "Heat-stable, plant-based amino acid blend chosen to support skin structure without marine collagen's fishy aftertaste.",
       "botanicalName": "Vegan hydrolysed peptide analogue",
-      "origin": "Supplier to be confirmed",
+      "origin": "Plant-derived · Heat-stable",
       "dose": "2,800 mg",
       "imageUrl": "images/ingredient-vegan-peptides.webp",
       "imageAlt": "Fine vegan collagen peptide powder in a glass jar"
@@ -124,49 +195,49 @@
     {
       "name": "Liposomal Glutathione",
       "cosmeticBenefit": "Antioxidant Support",
-      "description": "A liposomal form of glutathione selected for the formulation and presented as part of the product's broader antioxidant-focused nutrient blend.",
+      "description": "Encapsulated glutathione paired with Vitamin C and Astaxanthin for everyday cellular antioxidant support and radiance.",
       "botanicalName": "Liposomal glutathione",
-      "origin": "Supplier to be confirmed",
+      "origin": "Liposomal form",
       "dose": "500 mg",
       "imageUrl": "images/ingredient-glutathione.webp",
       "imageAlt": "Liposomal glutathione powder in a corked apothecary jar"
     },
     {
       "name": "Vitamin C",
-      "cosmeticBenefit": "Nutrient Support",
-      "description": "Microencapsulated vitamin C included to complement the wider formula and support a convenient daily nutrient ritual.",
+      "cosmeticBenefit": "Antioxidant Cofactor",
+      "description": "Microencapsulated Vitamin C included as a daily cofactor alongside peptides and glutathione.",
       "botanicalName": "Microencapsulated vitamin C",
-      "origin": "Supplier to be confirmed",
+      "origin": "Microencapsulated",
       "dose": "65 mg",
       "imageUrl": "images/ingredient-vitamin-c.webp",
       "imageAlt": "Microencapsulated vitamin C powder with a dried citrus slice"
     },
     {
       "name": "Rice Ceramosides",
-      "cosmeticBenefit": "Skin-Focused Lipids",
-      "description": "Rice-derived ceramosides included as a compact, skin-focused component of the blend.",
+      "cosmeticBenefit": "Skin Barrier Lipids",
+      "description": "Plant-derived rice ceramides included to complement skin barrier and moisture-retention routines from within.",
       "botanicalName": "Rice-derived ceramosides",
-      "origin": "Supplier to be confirmed",
+      "origin": "Rice-derived lipids",
       "dose": "40 mg",
       "imageUrl": "images/ingredient-rice-ceramosides.webp",
       "imageAlt": "Rice-derived ceramoside powder in a ceramic dish with rice stalks"
     },
     {
       "name": "Sodium Hyaluronate",
-      "cosmeticBenefit": "Hydration-Focused",
-      "description": "A low-molecular-weight form of sodium hyaluronate selected for the formula's hydration-focused ingredient story.",
+      "cosmeticBenefit": "Hydration Support",
+      "description": "Low-molecular-weight hyaluronic acid salt selected to complement daily skin hydration alongside your topical routine.",
       "botanicalName": "Low-molecular-weight sodium hyaluronate",
-      "origin": "Supplier to be confirmed",
+      "origin": "Low-molecular-weight",
       "dose": "40 mg",
       "imageUrl": "images/ingredient-hyaluronate.webp",
       "imageAlt": "Sodium hyaluronate powder in a clear glass vial beside a water droplet"
     },
     {
       "name": "Astaxanthin",
-      "cosmeticBenefit": "Antioxidant Nutrient",
-      "description": "A naturally associated antioxidant nutrient used in a small but purposeful amount within the broader blend.",
+      "cosmeticBenefit": "Carotenoid Antioxidant",
+      "description": "A potent microalgae-associated antioxidant paired with glutathione and Vitamin C in a focused daily dose.",
       "botanicalName": "Astaxanthin",
-      "origin": "Source to be confirmed",
+      "origin": "Antioxidant pairing",
       "dose": "8 mg",
       "imageUrl": "images/ingredient-astaxanthin.webp",
       "imageAlt": "Deep red astaxanthin powder in a glass dish on dark stone"
@@ -184,25 +255,25 @@
       "detail": "1 sachet · 10 g · Classic or hazelnut"
     },
     {
-      "title": "Add hot water or <em>milk</em>.",
-      "description": "Pour in your preferred amount of hot water or milk. Final preparation guidance will be confirmed after taste and solubility testing.",
-      "detail": "Water or milk · Serving size to be finalised"
+      "title": "Add hot or cold <em>water or milk</em>.",
+      "description": "Pour in 150–200 ml of hot water, chilled water, or your preferred milk — engineered to dissolve cleanly either hot or over ice.",
+      "detail": "150–200 ml · Hot or iced · Water or milk"
     },
     {
       "title": "Stir until <em>smooth</em>.",
-      "description": "Stir thoroughly or use a small frother for a creamier finish. The formulation is being optimised for easy mixing and minimal residue.",
-      "detail": "Stir or froth · Serve hot"
+      "description": "Stir thoroughly or use a handheld frother for a smooth, café-style finish with zero chalky residue.",
+      "detail": "Stir or froth · Clean coffee finish"
     },
     {
       "title": "Make it part of your <em>morning</em>.",
       "description": "Enjoy it as a consistent daily ritual alongside a balanced diet and your usual skincare routine.",
-      "detail": "Daily ritual · Coffee first · No medical claims"
+      "detail": "Daily ritual · Coffee first · 1 sachet per day"
     }
   ],
   "preview": {
     "sectionNum": "— 05 / Preview",
     "title": "A ritual in <em>three parts</em>.",
-    "description": "JAGAVE is still in development. Explore the coffee, the formula and the simple daily practice the product is being designed around.",
+    "description": "Explore the Arabica base, the seven-active stack, and the effortless hot-or-iced morning ritual built into every 10 g sachet.",
     "cards": [
       {
         "tag": "Coffee",
@@ -256,24 +327,61 @@
     "studioTitle": "Studio",
     "connectTitle": "Connect",
     "explore": [
-      { "label": "Our Principles", "href": "#features" },
-      { "label": "The Formula", "href": "#formula" },
-      { "label": "The Ritual", "href": "#ritual" },
-      { "label": "Our Story", "href": "#about" }
+      {
+        "label": "Our Principles",
+        "href": "#features"
+      },
+      {
+        "label": "The Formula",
+        "href": "#formula"
+      },
+      {
+        "label": "The Ritual",
+        "href": "#ritual"
+      },
+      {
+        "label": "Our Story",
+        "href": "#about"
+      }
     ],
     "studio": [
-      { "label": "About JAGAVE", "href": "#about" },
-      { "label": "Contact", "href": "mailto:hello@jagave.com" },
-      { "label": "Privacy Policy", "href": "privacy.html" },
-      { "label": "Terms of Service", "href": "terms.html" }
+      {
+        "label": "About JAGAVE",
+        "href": "#about"
+      },
+      {
+        "label": "Contact",
+        "href": "mailto:hello@jagave.com"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "privacy.html"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "terms.html"
+      }
     ],
     "connect": [
-      { "label": "Join the Waitlist", "href": "#waitlist" },
-      { "label": "Ingredient Index", "href": "#formula" },
-      { "label": "Ritual Guide", "href": "#ritual" },
-      { "label": "Pre-launch Preview", "href": "#preview" }
+      {
+        "label": "Join the Waitlist",
+        "href": "#waitlist"
+      },
+      {
+        "label": "Ingredient Index",
+        "href": "#formula"
+      },
+      {
+        "label": "Ritual Guide",
+        "href": "#ritual"
+      },
+      {
+        "label": "Pre-launch Preview",
+        "href": "#preview"
+      }
     ],
     "copyright": "© 2026 JAGAVE",
-    "credit": "Made with care"
+    "credit": "Made with care",
+    "disclaimer": "Pre-launch formulation preview. JAGAVE is a functional food and beverage product — not intended to diagnose, treat, cure, or prevent any disease. Final pack specifications remain subject to manufacturing and regulatory sign-off."
   }
 }

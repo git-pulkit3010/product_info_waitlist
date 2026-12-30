@@ -184,31 +184,27 @@
   </div>
 </section>
 
-<!-- ============ FORMULA — HORIZONTAL PIN ============ -->
+<!-- ============ FORMULA — DOC 2 WARM STONE GRID ============ -->
 <section class="formula" id="formula">
-  <div class="formula-head">
-    <div>
-      <span class="section-num" id="formula-section-num"></span>
-      <h2 class="serif" id="formula-title"></h2>
+  <div class="container">
+    <div class="formula-head">
+      <div>
+        <span class="section-num" id="formula-section-num"></span>
+        <h2 class="serif" id="formula-title"></h2>
+      </div>
+      <div class="right">
+        <p id="formula-description"></p>
+        <div class="meta" id="formula-meta"></div>
+      </div>
     </div>
-    <div class="right">
-      <p id="formula-description"></p>
-      <div class="meta" id="formula-meta"></div>
-    </div>
-  </div>
 
-  <div class="pin-viewport" id="pin-viewport">
-    <div class="pin-stage" id="pin-stage">
-      <div class="pin-track" id="pin-track" data-list="ingredients"></div>
-    </div>
-  </div>
+    <div class="formula-grid" id="formula-grid" data-list="ingredients"></div>
 
-  <div class="pin-progress-wrap">
-    <div class="pin-progress-label" id="pin-progress-label"></div>
-    <div class="pin-progress"><div class="bar" id="pin-bar"></div></div>
-    <div class="pin-instructions">
-      <span class="arrow-h" aria-hidden="true">→</span>
-      <span id="pin-instructions"></span>
+    <div class="formula-actions" id="formula-actions">
+      <button type="button" class="btn btn-formula-toggle" id="formula-toggle-btn" aria-expanded="false" aria-controls="formula-grid" data-hover>
+        <span id="formula-toggle-label">View full formula details</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </button>
     </div>
   </div>
 </section>
@@ -301,6 +297,9 @@
       <h4 id="footer-connect-title"></h4>
       <ul id="footer-connect-links"></ul>
     </div>
+  </div>
+  <div class="footer-disclaimer-wrap">
+    <p class="footer-disclaimer" id="footer-disclaimer"></p>
   </div>
   <div class="footer-bottom">
     <span id="footer-copyright"></span>
